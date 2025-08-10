@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Video Webpage</title>
+    <!-- Tailwind CSS CDN for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden; /* Prevent scrolling if video is larger than viewport */
+        }
+
+        .video-background {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1; /* Place video behind content */
+            background-size: cover;
+            /* Ensure the video covers the entire area while maintaining aspect ratio */
+        }
+
+        .content {
+            position: relative;
+            z-index: 1; /* Place content above the video */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full viewport height */
+            color: white; /* Text color for contrast */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Add shadow for readability */
+            padding: 20px;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.3); /* Semi-transparent overlay for better text readability */
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            .content {
+                font-size: 0.9em;
+            }
+            .content h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- The video element for the background -->
+    <video autoplay muted loop class="video-background">
+        <!-- Source for the video. The user provided "PlayStation 5 – Breathtaking Immersion.mp4" -->
+        <source src="PlayStation 5 – Breathtaking Immersion.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Content to be displayed over the video -->
+    <div class="content">
+        <!-- All previous content (h1, p, button) has been removed as requested -->
+    </div>
+</body>
+</html>
